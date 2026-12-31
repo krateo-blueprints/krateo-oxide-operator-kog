@@ -24,8 +24,8 @@ spec:
     spec:
       containers:
         - name: plugin
-          image: "{{ .Values.instancePlugin.image.repository }}:{{ .Values.instancePlugin.image.tag }}"
-          imagePullPolicy: {{ .Values.instancePlugin.image.pullPolicy }}
+          image: {{ print .Values.instancePlugin.image.repository ":" .Values.instancePlugin.image.tag | quote }}
+          imagePullPolicy: {{ .Values.instancePlugin.image.pullPolicy | quote }}
           ports:
             - containerPort: 8080
           env:

@@ -11,9 +11,9 @@ metadata:
   {{- end }}
 spec:
   oasPath: configmap://{{ .Release.Namespace }}/{{ .Release.Name }}-certificate/certificate.yaml
-  resourceGroup: {{ .Values.resourceGroup }}
+  resourceGroup: {{ .Values.resourceGroup | quote }}
   resource:
-    kind: {{ .Values.restDefinitions.certificate.kind }}
+    kind: {{ .Values.restDefinitions.certificate.kind | quote }}
     # OxideCertificate is addressed by its user-supplied `name` (the {certificate} path param); `id` is
     # server-generated/read-only. Silo-scoped resource.
     identifiers:

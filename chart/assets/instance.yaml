@@ -15,7 +15,7 @@ servers:
 - url: 'http://{{ .Release.Name }}-instance-plugin.{{ .Release.Namespace }}.svc.cluster.local:8080'
   description: OxideInstance convergence plugin (forwards to oxide.apiUrl, adds attach+start).
 {{- else }}
-- url: '{{ .Values.oxide.apiUrl }}'
+- url: {{ .Values.oxide.apiUrl | toJson }}
   description: Base URL of the Oxide silo API (no trailing slash).
 {{- end }}
 security:

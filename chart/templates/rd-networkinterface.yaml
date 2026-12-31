@@ -11,9 +11,9 @@ metadata:
   {{- end }}
 spec:
   oasPath: configmap://{{ .Release.Namespace }}/{{ .Release.Name }}-networkinterface/networkinterface.yaml
-  resourceGroup: {{ .Values.resourceGroup }}
+  resourceGroup: {{ .Values.resourceGroup | quote }}
   resource:
-    kind: {{ .Values.restDefinitions.networkinterface.kind }}
+    kind: {{ .Values.restDefinitions.networkinterface.kind | quote }}
     # OxideNetworkInterface is addressed by its user-supplied `name` (the {interface} path param); `id` is
     # server-generated/read-only. Instance-scoped via the `instance` (and optional `project`) query param.
     identifiers:

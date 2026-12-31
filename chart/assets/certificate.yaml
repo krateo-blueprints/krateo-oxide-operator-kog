@@ -11,7 +11,7 @@ info:
     `id` is read-only. The http/bearer security scheme makes oasgen-provider emit a OxideCertificateConfiguration
     CRD carrying the API token.'
 servers:
-- url: '{{ .Values.oxide.apiUrl }}'
+- url: {{ .Values.oxide.apiUrl | toJson }}
   description: Base URL of the Oxide silo API (no trailing slash).
 security:
 - bearer: []

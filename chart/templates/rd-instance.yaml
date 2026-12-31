@@ -11,9 +11,9 @@ metadata:
   {{- end }}
 spec:
   oasPath: configmap://{{ .Release.Namespace }}/{{ .Release.Name }}-instance/instance.yaml
-  resourceGroup: {{ .Values.resourceGroup }}
+  resourceGroup: {{ .Values.resourceGroup | quote }}
   resource:
-    kind: {{ .Values.restDefinitions.instance.kind }}
+    kind: {{ .Values.restDefinitions.instance.kind | quote }}
     # OxideInstance is addressed by its user-supplied `name` (the {instance} path param); `id` is
     # server-generated/read-only. Project-scoped: the `project` query param is a spec field.
     identifiers:
