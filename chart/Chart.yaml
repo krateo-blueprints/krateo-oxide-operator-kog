@@ -13,7 +13,7 @@ type: application
 version: CHART_VERSION
 appVersion: "2026060800.0.0"
 home: https://oxide.computer/
-icon: https://raw.githubusercontent.com/krateo-platformops/krateo/main/docs/media/logo.svg
+icon: https://raw.githubusercontent.com/krateo-platformops/.github/f3ec1b9a1b91c76c58a4957a17c19a72c1e852f1/brand/logo.svg
 keywords:
   - krateo
   - kog
