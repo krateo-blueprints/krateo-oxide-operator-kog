@@ -11,9 +11,9 @@ metadata:
   {{- end }}
 spec:
   oasPath: configmap://{{ .Release.Namespace }}/{{ .Release.Name }}-vpcsubnet/vpcsubnet.yaml
-  resourceGroup: {{ .Values.resourceGroup }}
+  resourceGroup: {{ .Values.resourceGroup | quote }}
   resource:
-    kind: {{ .Values.restDefinitions.vpcsubnet.kind }}
+    kind: {{ .Values.restDefinitions.vpcsubnet.kind | quote }}
     # OxideVpcSubnet is addressed by its user-supplied `name` (the {subnet} path param); `id` is
     # server-generated/read-only. VPC-scoped via the `vpc` (and optional `project`) query param.
     identifiers:

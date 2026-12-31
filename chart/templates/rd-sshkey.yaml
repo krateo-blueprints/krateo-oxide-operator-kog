@@ -11,9 +11,9 @@ metadata:
   {{- end }}
 spec:
   oasPath: configmap://{{ .Release.Namespace }}/{{ .Release.Name }}-sshkey/sshkey.yaml
-  resourceGroup: {{ .Values.resourceGroup }}
+  resourceGroup: {{ .Values.resourceGroup | quote }}
   resource:
-    kind: {{ .Values.restDefinitions.sshkey.kind }}
+    kind: {{ .Values.restDefinitions.sshkey.kind | quote }}
     # OxideSshKey is addressed by its user-supplied `name` (the {ssh_key} path param); `id` is
     # server-generated/read-only. Scoped to the authenticated silo user.
     identifiers:

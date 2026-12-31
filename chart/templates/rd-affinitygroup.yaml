@@ -11,9 +11,9 @@ metadata:
   {{- end }}
 spec:
   oasPath: configmap://{{ .Release.Namespace }}/{{ .Release.Name }}-affinitygroup/affinitygroup.yaml
-  resourceGroup: {{ .Values.resourceGroup }}
+  resourceGroup: {{ .Values.resourceGroup | quote }}
   resource:
-    kind: {{ .Values.restDefinitions.affinitygroup.kind }}
+    kind: {{ .Values.restDefinitions.affinitygroup.kind | quote }}
     # OxideAffinityGroup is addressed by its user-supplied `name` (the {affinity_group} path param); `id` is
     # server-generated/read-only. Project-scoped: the `project` query param is a spec field.
     identifiers:

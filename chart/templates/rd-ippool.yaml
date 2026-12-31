@@ -11,9 +11,9 @@ metadata:
   {{- end }}
 spec:
   oasPath: configmap://{{ .Release.Namespace }}/{{ .Release.Name }}-ippool/ippool.yaml
-  resourceGroup: {{ .Values.resourceGroup }}
+  resourceGroup: {{ .Values.resourceGroup | quote }}
   resource:
-    kind: {{ .Values.restDefinitions.ippool.kind }}
+    kind: {{ .Values.restDefinitions.ippool.kind | quote }}
     # OxideIpPool is addressed by its user-supplied `name` (the {pool} path param); `id` is
     # server-generated/read-only. Fleet/system-scoped resource (requires fleet-admin token).
     identifiers:
