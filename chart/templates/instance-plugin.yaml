@@ -13,7 +13,7 @@ metadata:
     {{- include "krateo-oxide-operator-kog.labels" . | nindent 4 }}
     app.kubernetes.io/component: instance-plugin
 spec:
-  replicas: {{ .Values.instancePlugin.replicaCount }}
+  replicas: {{ int .Values.instancePlugin.replicaCount }}
   selector:
     matchLabels:
       app.kubernetes.io/name: {{ .Release.Name }}-instance-plugin
